@@ -1,0 +1,33 @@
+# Configuração do Prometheus
+
+global:
+  scrape_interval: 15s      # Coletar métricas a cada 15s
+  evaluation_interval: 15s  # Avaliar regras a cada 15s
+  
+  # Labels adicionados a todas as métricas
+  external_labels:
+    monitor: 'ml-monitoring-demo'
+    environment: 'local'
+
+# Configuração de scrape (coleta de métricas)
+scrape_configs:
+  # Job para coletar métricas da API ML
+  - job_name: 'ml-api'
+    static_configs:
+      - targets: ['ml-api:8000']
+        labels:
+          service: 'ml-api'
+          app: 'iris-classifier'
+    
+    # Caminho do endpoint de métricas
+    metrics_path: '/metrics'
+    
+    # Timeout para scrape
+    scrape_timeout: 10s
+
+  # Job para coletar métricas do próprio Prometheus
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+        labels:
+          service: 'prometheus'

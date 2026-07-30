@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Docker
+.docker/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Prometheus data (gerado em runtime)
+prometheus-data/
+
+# Grafana data (gerado em runtime)
+grafana-data/
+
+# Arquivos pessoais/rascunhos (não sobem para GitHub)
+SLIDES_GENSPARK.md
+IDEIAS_EXTRAS.md
+COMANDOS_UTEIS.md
+DICAS_PROFESSOR.md
+QUICKSTART.md
+INDEX.md
+RESUMO.txt
+SLIDES_SUGERIDOS.md
+PASSO_A_PASSO_LIVE.md
+check_setup.sh
+notas_*.md
+rascunho_*.md
+
+# Scripts de manutenção (uso local)
+limpar_antes_git.sh
+ARQUIVOS_GITHUB.md
+PRONTO_PARA_GITHUB.txt
+
+# Arquivos temporários Python
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
